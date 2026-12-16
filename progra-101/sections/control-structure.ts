@@ -36,7 +36,7 @@ if (grade >= 90){
     console.log ('Reprobaste');
     console.log ('Necesitas Estudiar Más')  
 }
-/*
+*/
 
 /*Tarea 
 Realizar un programa que muestre la nota
@@ -50,8 +50,10 @@ D: >= 60
 F: < 60
 */
 
-/*
+
 //Ejemplo 1
+
+/*
 let studentNote: number = 60;
 
 if (studentNote >= 90) {
@@ -73,11 +75,14 @@ if (studentNote >= 90) {
 
 //Ejemplo 2
 
-/*
-export let studentNote: number = 70;
+
+export let studentNote: number = 85;
 let gradeLetter: string; // Podemos utilizar para declarar variables, en alguna condicion o bloque de codigo, etc.
 
-if (studentNote >= 90){
+if (studentNote < 0 || studentNote > 100){ // esto nos permite validar que la condicion no permita aceptar numeros invalidos o mayor a lo que una nota representa.
+    gradeLetter = 'Notas Invalidas';
+
+} else if (studentNote >= 90){
     gradeLetter = 'A';
 
 } else if (studentNote >= 80){
@@ -91,7 +96,7 @@ if (studentNote >= 90){
 }
 
 console.log ('La Nota Del Estudiante Es: ', gradeLetter);
-*/
+
 
 //Switch
 /*export let trafficLight: number = 3;
