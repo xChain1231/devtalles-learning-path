@@ -1,13 +1,33 @@
-let numberOfLines = 1;
+let numberOfLines: number = 1; // 1. Se declara una variable global
 
-export function printLineNumber() {
-    numberOfLines++;
+function increaseLineNumber() {
+    numberOfLines += 1; // 2. Se incrementa la variable global
 }
 
-console.log('Line 1', numberOfLines);
+console.log("Line #:", numberOfLines);
 
-console.log('Line 1', numberOfLines);
+increaseLineNumber();
+console.log("Line #:", numberOfLines);
 
-console.log('Line 1', numberOfLines);
+increaseLineNumber();
+console.log("Line #:", numberOfLines);
 
-console.log('Line 1', numberOfLines);
+increaseLineNumber();
+console.log("Line #:", numberOfLines);
+
+increaseLineNumber();
+console.log("Line #:", numberOfLines);
+
+
+/*
+console.log();
+
+let points: number = 10;
+
+points += 2;
+
+console.log(points + 5);
+console.log(points);
+console.log(points++);
+console.log(points);
+*/
