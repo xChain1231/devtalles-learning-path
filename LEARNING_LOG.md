@@ -199,3 +199,37 @@ if (!isStoreClosed) {
 
 - **Repaso de 2 minutos:** leer mis apuntes del cuaderno sobre `else if`, paréntesis, `break;` y lectura en español de `!`.
 - **Siguiente tema:** Sección 3 — **Ciclos / Bucles (`while`, `do-while`, `for`)**.
+
+---
+
+## Sesión 3 — Sección 3: Ciclos (`while`, `do while`, `for`) y Mini-Cajero
+
+**Fecha:** 2026-12-22  
+**Archivos practicados:** `progra-101/sections/cycle-do-while.ts`, `progra-101/sections/cycle-for.ts`, `progra-101/sections/cycle-homework.ts`
+
+### Qué aprendí
+- **Diferencia real entre `while` y `do while`:**
+  - `while` → **Miro primero, actúo después** (0 o más vueltas).
+  - `do while` → **Actúo primero, miro después** (al menos 1 vuelta obligatoria).
+- **Diferencia exacta entre `>` y `>=`:** Un número nunca es mayor a sí mismo (`300 > 300` es `false`); para aceptar el empate exacto se necesita `>=` (`300 >= 300` es `true`).
+- **Bloques LEGO:** Dentro de un `else { ... }` se puede abrir un `while`, y dentro de un `while` o `do while` se puede usar `if / else`.
+- **Cuándo elegir `while` vs `do while`:** Si para proteger un `do while` hay que repetir la misma condición en un `if` adentro, es señal de que el problema queda más limpio (KISS + DRY) con un `while`.
+- **Ciclo `for` y `break`:** Ideal cuando se conoce el número exacto de repeticiones (`cycle-for.ts`).
+
+### En qué acerté
+- **Experimento `battery` (3 vs 0):** Identifiqué exactamente que con `0`, `while` no imprime nada y `do while` imprime 1 vez.
+- **Mini-Cajero con `while`:** Probé el caso borde `300` vs `300` por mi cuenta y deduje matemáticamente por qué hacía falta `>=`.
+- **Protección con `if` en `do while` y traza del `else { while }`:** Con `accountBank = 1000` y `withdrawal = 300`, predije exacto que entra al `else`, gira 3 veces y deja saldo final `100`.
+- **Ciclo `for` con `break` (`cycle-for.ts`):** Implementado limpiamente del 1 al 10 deteniéndose en `i === 5`.
+
+### En qué fallé y la lógica del porqué
+1. **Bug del saldo negativo (`-200`) en `do while` con `accountBank = 100`:**
+   - *Por qué ocurrió:* `do while` restaba `300` antes de verificar si alcanzaba el saldo. Al intentar protegerlo con `if`, inicialmente dejé `accountBank -= withdrawal` **fuera** de las llaves `{ }` del `if`.
+2. **Código inalcanzable (`if (withdrawal > accountBank)` dentro de `while (accountBank >= withdrawal)`):**
+   - *Por qué ocurrió:* Si el `while` exige `accountBank >= withdrawal` para entrar, adentro es imposible que al mismo tiempo `withdrawal > accountBank` sea `true`. Solución: mover la validación *Fail-Fast* **antes** del `while` con `if / else`.
+3. **Tarea de tabla de multiplicar (`cycle-homework.ts` — pendiente de corregir en próxima sesión):**
+   - *Error:* Usé `base` como contador del `for` (cambiando el `10` a `11, 12... 50`) y faltó multiplicar `base * i`. Quedaron comentarios guía en el archivo para corregirlo en la siguiente sesión.
+
+### Cómo me auxilié para comprenderlo
+- **Analogías cotidianas:** Frasco de galletas / jalar la puerta antes vs después de leer "CERRADO" (`do while` vs `while`), compra de RD$300 en el colmado (`>` vs `>=`), caja fuerte detrás del guardia (llaves `{ }` del `if`).
+- **Laboratorio de errores:** Provocar `-200` en consola y cambiar `>=` por `>` a propósito para ver el comportamiento real.
