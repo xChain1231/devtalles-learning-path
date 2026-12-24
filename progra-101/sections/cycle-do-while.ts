@@ -1,50 +1,23 @@
-export let battery = 0;
+// * Sección 3: Ciclo do-while (Actúo primero, miro después — mínimo 1 vuelta obligatoria)
 
-/*console.log('--- Inicio WHILE ---');
-while (battery > 0) {
-  console.log('WHILE -> batería:', battery);
-  battery--;
+export {};
+
+// ----------------------------------------------------------------------------
+// Experimento: while vs do-while cuando el valor inicial es 0
+// ----------------------------------------------------------------------------
+
+let batteryWhile: number = 0;
+
+// ? Con 0, while NO se ejecuta ni una sola vez porque revisa la condición antes de entrar
+while (batteryWhile > 0) {
+    console.log('WHILE -> batería:', batteryWhile);
+    batteryWhile--;
 }
 
-console.log ()
+let batteryDoWhile: number = 0;
 
-console.log('--- Inicio DO WHILE ---');
-let battery2 = 0;
+// ! Con 0, do-while SÍ se ejecuta 1 vez antes de revisar la condición al final
 do {
-  console.log('DO WHILE -> batería:', battery2);
-  battery2--;
-} while (battery2 > 0);
-
-console.log();
-*/
-
-console.log ('Dinero Banco');
-
-let accountBank: number = 1000;
-let withdrawal: number = 300;
-
-if (withdrawal > accountBank) {
-  // Primero revisa si desde el inicio no alcanza
-  console.log('Retiro mayor al saldo disponible.');
-} else {
-  // Si entró aquí, sabemos que sí alcanza al menos para 1 retiro
-  while (accountBank >= withdrawal) {
-    accountBank -= withdrawal;
-    console.log(`Retiraste ${withdrawal}. Saldo restante: ${accountBank}`);
-  }
-  console.log(`Ya no alcanza para otro retiro. Saldo final: ${accountBank}`);
-}
-
-/*
-let accountBank: number = 300;
-let withdrawal: number = 500;
-
-do {
-  if (accountBank >= withdrawal) {
-    accountBank -= withdrawal;
-    console.log(`Retiraste ${withdrawal} | Saldo restante: ${accountBank}`);
-  } else {
-    console.log(`Retiro mayor al saldo. Saldo disponible: ${accountBank}`);
-  }
-} while (accountBank >= withdrawal);
-*/
+    console.log('DO-WHILE -> batería:', batteryDoWhile);
+    batteryDoWhile--;
+} while (batteryDoWhile > 0);
